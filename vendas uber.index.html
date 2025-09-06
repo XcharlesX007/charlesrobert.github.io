@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vouchers Uber</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+    h1 { color: #222; }
+    .grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 20px;
+      width: 250px;
+    }
+    .price {
+      font-size: 20px;
+      margin: 10px 0;
+      font-weight: bold;
+    }
+    button {
+      background: #25d366;
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+    button:hover { opacity: 0.9; }
+    .pix-box {
+      margin-top: 15px;
+      padding: 10px;
+      background: #eee;
+      border-radius: 8px;
+      font-size: 14px;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <h1>Vouchers Uber</h1>
+  <p>Escolha seu voucher e pague via Pix.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Uber 15</h2>
+      <div class="price">R$ 7,50</div>
+      <button onclick="mostrarPix('000201...CHAVEPIXUBER15')">Pagar com Pix</button>
+    </div>
+
+    <div class="card">
+      <h2>Uber 20</h2>
+      <div class="price">R$ 10,00</div>
+      <button onclick="mostrarPix('000201...CHAVEPIXUBER20')">Pagar com Pix</button>
+    </div>
+  </div>
+
+  <h3 style="margin-top:40px;">Precisa de ajuda?</h3>
+  <a href="https://wa.me/5521966427650" target="_blank">
+    <button>Falar no WhatsApp</button>
+  </a>
+
+  <div id="pixArea"></div>
+
+  <script>
+    function mostrarPix(codigo) {
+      document.getElementById("pixArea").innerHTML = `
+        <div class="pix-box">
+          <p><b>Código Pix (copia e cola):</b></p>
+          <p>${codigo}</p>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>
